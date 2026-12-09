@@ -1,0 +1,1442 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>새미래연구원</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --main: #51BDC5;
+    --main-dark: #329DA6;
+    --navy: #1D559C;
+    --text: #222D36;
+    --gray: #707A82;
+    --light: #F5FAFA;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    color: var(--text);
+    background: white;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================
+   SCROLL ANIMATION
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity .85s ease,
+        transform .85s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: .12s;
+}
+
+.reveal-delay-2 {
+    transition-delay: .24s;
+}
+
+.reveal-delay-3 {
+    transition-delay: .36s;
+}
+
+.reveal-delay-4 {
+    transition-delay: .48s;
+}
+
+/* 메인 화면 애니메이션 */
+
+.hero-content {
+    animation: heroEnter 1.1s ease both;
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 88px;
+    width: 100%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.logo img {
+    width: 180px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+nav a {
+    font-size: 17px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+nav a:hover {
+    color: var(--main-dark);
+}
+
+.header-button {
+    background: var(--main);
+    color: white;
+    padding: 13px 23px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.header-button:hover {
+    background: var(--main-dark);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 600px;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    color: white;
+    padding: 80px 20px;
+    background: #172D36;
+}
+
+/* 배경 영상 */
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* 어두운 오버레이 */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    z-index: 1;
+}
+
+/* 메인 콘텐츠 */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 950px;
+    animation: heroEnter 1.1s ease both;
+}
+
+.hero-label {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+    color: #A8F0F0;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.35;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 42px;
+}
+
+.search-box {
+    max-width: 620px;
+    height: 62px;
+    margin: auto;
+    display: flex;
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 0 24px;
+    font-size: 16px;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.search-box button {
+    width: 75px;
+    border: none;
+    background: var(--main);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.search-box button:hover {
+    background: var(--main-dark);
+}
+
+/* =========================
+   COMMON SECTION
+========================= */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 42px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    margin-top: 12px;
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.more {
+    font-size: 14px;
+    color: var(--main-dark);
+    font-weight: 700;
+    transition: .2s;
+}
+
+.more:hover {
+    color: var(--navy);
+}
+
+/* =========================
+   REPORTS
+========================= */
+
+.reports {
+    background: white;
+    min-height: 350px;
+}
+
+.report-container {
+    min-height: 100px;
+}
+
+.empty-content {
+    padding: 65px 20px;
+    text-align: center;
+    border-top: 1px solid #E6EEEE;
+    border-bottom: 1px solid #E6EEEE;
+}
+
+.empty-content .empty-icon {
+    font-size: 35px;
+    color: var(--main);
+    margin-bottom: 18px;
+}
+
+.empty-content h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.empty-content p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* 관리자 등록 콘텐츠 카드 */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.report-card {
+    background: white;
+    border: 1px solid #E9EEEE;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.report-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.07);
+}
+
+.report-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+}
+
+.report-content {
+    padding: 25px;
+}
+
+.report-content h3 {
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.report-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray);
+}
+
+/* =========================
+   POLICY BRIEFING
+========================= */
+
+.briefing {
+    background: var(--light);
+    min-height: 350px;
+}
+
+.briefing-list {
+    border-top: 2px solid #273A40;
+}
+
+.briefing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 15px;
+    border-bottom: 1px solid #DDE7E7;
+    transition: .25s;
+}
+
+.briefing-item:hover {
+    background: white;
+    padding-left: 25px;
+}
+
+.briefing-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.briefing-tag {
+    color: var(--main-dark);
+    font-size: 13px;
+    font-weight: 800;
+    min-width: 75px;
+}
+
+.briefing-title {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.briefing-date {
+    font-size: 14px;
+    color: #999;
+}
+
+/* =========================
+   PARTICIPATION
+========================= */
+
+.participation {
+    text-align: center;
+    background: white;
+}
+
+.participation .section-heading {
+    display: block;
+    text-align: center;
+}
+
+.participation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.stat-card {
+    padding: 42px 20px;
+    background: #F4FAFA;
+    border-bottom: 3px solid var(--main);
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.05);
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: #68777B;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.stat-number {
+    font-size: 43px;
+    font-weight: 900;
+    color: var(--main-dark);
+}
+
+.stat-number span {
+    font-size: 17px;
+    margin-left: 4px;
+}
+
+.participation-description {
+    color: var(--gray);
+    margin-top: 35px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #1D559C;
+    color: white;
+    padding: 55px 8% 25px;
+}
+
+.footer-logo img {
+    width: 180px;
+    max-height: 75px;
+    object-fit: contain;
+    object-position: left center;
+    margin-bottom: 24px;
+}
+
+.footer-address {
+    font-size: 14px;
+    line-height: 2;
+    color: white;
+}
+
+.footer-address a {
+    color: white;
+    transition: .2s;
+}
+
+.footer-address a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    color: #B9C6D8;
+    font-size: 12px;
+    margin-top: 20px;
+    letter-spacing: .3px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.2);
+    margin-top: 35px;
+    padding-top: 22px;
+    display: flex;
+    justify-content: center;
+}
+
+.admin-button {
+    border: 1px solid rgba(255,255,255,.6);
+    color: white;
+    background: transparent;
+    padding: 11px 28px;
+    font-size: 13px;
+    border-radius: 3px;
+    transition: .2s;
+}
+
+.admin-button:hover {
+    background: white;
+    color: var(--navy);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 75px 5%;
+    }
+
+    .report-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    header {
+        height: auto;
+        min-height: 75px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 135px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        order: 2;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    header .header-button {
+        display: none;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .section-heading {
+        align-items: start;
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+    }
+
+    .more {
+        font-size: 12px;
+        white-space: nowrap;
+        margin-top: 7px;
+    }
+
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .briefing-item {
+        gap: 12px;
+    }
+
+    .briefing-left {
+        gap: 10px;
+    }
+
+    .briefing-title {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .briefing-tag {
+        min-width: 55px;
+        font-size: 11px;
+    }
+
+    .briefing-date {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .participation-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    footer {
+        padding: 45px 6% 25px;
+    }
+}
+
+/* 모션 최소화 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* 서버에서 불러오는 자료 카드 */
+.data-card {
+    background: #fff;
+    border: 1px solid #e8edef;
+    border-radius: 13px;
+    padding: 25px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.data-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.07);
+}
+
+.data-category {
+    display: inline-block;
+    color: #299FA8;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.data-card h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+    color: #263746;
+}
+
+.data-summary {
+    color: #71808C;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    white-space: pre-line;
+}
+
+.data-meta {
+    border-top: 1px solid #edf0f2;
+    padding-top: 13px;
+    color: #99A3AA;
+    font-size: 12px;
+}
+
+.data-empty {
+    text-align: center;
+    padding: 40px 15px;
+    color: #89969E;
+    background: #fff;
+    border: 1px solid #edf0f2;
+    border-radius: 12px;
+    grid-column: 1 / -1;
+}
+
+.data-error {
+    color: #A65A50;
+}
+
+
+/* 실제 PDF 보고서 카드 */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.report-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    background: white;
+    border: 1px solid #E9EEEE;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.report-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+
+.report-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #F0F5F5;
+}
+
+.report-card-content {
+    padding: 23px;
+}
+
+.report-card-keywords {
+    color: var(--main-dark);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.report-card h3 {
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+.report-card-meta {
+    border-top: 1px solid #EDF0F2;
+    padding-top: 13px;
+    color: #89969E;
+    font-size: 12px;
+}
+
+.report-card-meta span {
+    display: inline-block;
+    margin-right: 9px;
+}
+
+.report-card:hover h3 {
+    color: var(--main-dark);
+}
+
+@media (max-width: 900px) {
+    .report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="새미래연구원">
+    </a>
+
+    <nav>
+        <a href="policy.html">정책안</a>
+        <a href="news.html">소식소통</a>
+        <a href="reports.html">보고서</a>
+        <a href="participate.html">참여</a>
+    </nav>
+
+    <a href="participate.html" class="header-button">
+        정책 제안하기 →
+    </a>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<main>
+<div class="hero">
+
+    <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+    >
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            POLICY RESEARCH INSTITUTE OF THE NEW FUTURE DEMOCRATIC PARTY
+        </div>
+
+        <h1>
+            우리가 만드는 새로운 미래<br>
+            새로운 미래를 향한 정책 연구
+        </h1>
+
+        <form class="search-box" action="search.html" method="GET">
+
+            <input
+                type="search"
+                name="q"
+                placeholder="정책, 연구보고서, 주요 소식을 검색하세요."
+                aria-label="검색어"
+            >
+
+            <button type="submit" aria-label="검색">
+                ⌕
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     RECENT REPORTS
+========================= -->
+
+<section class="reports" id="reports">
+
+    <div class="section-heading reveal">
+
+        <div>
+            <h2>최근 연구 보고서</h2>
+            <p>
+                새로운 미래를 위한 정책 연구와 분석 자료를 확인하세요.
+            </p>
+        </div>
+
+        <a href="reports.html" class="more">
+            전체 보고서 보기 +
+        </a>
+
+    </div>
+
+    <!-- 관리자 등록 콘텐츠가 표시될 영역 -->
+
+    <div class="report-container reveal" id="reportContainer">
+
+        <div class="empty-content">
+
+            <div class="empty-icon">▤</div>
+
+            <h3>등록된 연구 보고서가 없습니다.</h3>
+
+            <p>
+                새로운 정책 연구와 분석 자료가 이곳에 게시됩니다.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     POLICY BRIEFING
+========================= -->
+
+<section class="briefing" id="news">
+
+    <div class="section-heading reveal">
+
+        <div>
+            <h2>정책 브리핑</h2>
+            <p>
+                새미래연구원의 주요 소식과 정책 관련 정보를 전합니다.
+            </p>
+        </div>
+
+        <a href="news.html" class="more">
+            전체 소식 보기 +
+        </a>
+
+    </div>
+
+    <!-- 관리자 등록 콘텐츠가 표시될 영역 -->
+
+    <div class="briefing-list reveal" id="briefingContainer">
+
+        <div class="empty-content">
+
+            <div class="empty-icon">▤</div>
+
+            <h3>등록된 정책 브리핑이 없습니다.</h3>
+
+            <p>
+                연구원의 새로운 소식과 정책 브리핑이 이곳에 게시됩니다.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     POLICY PARTICIPATION
+========================= -->
+
+<section class="participation" id="participation">
+
+    <div class="section-heading reveal">
+
+        <h2>정책 참여 현황</h2>
+
+        <p>
+            국민의 의견이 모여 새로운 정책의 시작이 됩니다.
+        </p>
+
+    </div>
+
+<div class="participation-grid">
+
+    <div class="stat-card reveal reveal-delay-1">
+        <h3>등록된 정책 제안</h3>
+        <div class="stat-number" id="totalProjects">
+            00<span>건</span>
+        </div>
+    </div>
+
+    <div class="stat-card reveal reveal-delay-2">
+        <h3>진행 중인 정책 연구</h3>
+        <div class="stat-number" id="developingProjects">
+            00<span>건</span>
+        </div>
+    </div>
+
+    <div class="stat-card reveal reveal-delay-3">
+        <h3>참여 인원</h3>
+        <div class="stat-number" id="participantCount">
+            00<span>명</span>
+        </div>
+    </div>
+
+</div>
+
+    <div class="reveal">
+
+        <p class="participation-description">
+            여러분의 의견과 제안은 더 나은 미래를 만드는 소중한 출발점입니다.
+        </p>
+
+        <a href="participate.html"
+           class="header-button"
+           style="display:inline-block; margin-top:25px;">
+
+            정책 참여하기 →
+
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-logo">
+
+        <img src="logo2.png" alt="새미래연구원">
+
+    </div>
+
+    <div class="footer-address">
+
+        <a href="https://namu.wiki/w/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C"
+           target="_blank"
+           rel="noopener noreferrer">서울특별시</a>
+
+        <a href="https://namu.wiki/w/%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC"
+           target="_blank"
+           rel="noopener noreferrer">영등포구</a>
+
+        <a href="https://namu.wiki/w/%EA%B5%AD%ED%9A%8C%EB%8C%80%EB%A1%9C"
+           target="_blank"
+           rel="noopener noreferrer">국회대로</a>
+
+        70길 18&nbsp; 1207호
+
+    </div>
+
+    <div class="copyright">
+        COPYRIGHT ©2026 새미래연구원 ALL RIGHTS RESERVED.
+    </div>
+
+    <div class="footer-bottom">
+
+        <a href="admin.html" class="admin-button">
+            관리자 로그인
+        </a>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================
+     HOMEPAGE SCRIPT
+========================= -->
+
+<script>
+
+const SAEMIRAE_API = "https://saemirae-api.plutocat284.workers.dev";
+
+/* 스크롤 애니메이션 */
+
+const homepageRevealObserver =
+    "IntersectionObserver" in window
+        ? new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -30px 0px"
+        })
+        : null;
+
+function observeRevealElements(root = document) {
+    const elements = root.querySelectorAll(".reveal");
+
+    elements.forEach(element => {
+        if (homepageRevealObserver) {
+            homepageRevealObserver.observe(element);
+        } else {
+            element.classList.add("active");
+        }
+    });
+}
+
+/* 안전한 요소 생성 */
+
+function createTextElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+
+    return element;
+}
+
+/* 보고서 메타데이터 */
+
+function getHomepageReportMeta(item) {
+    try {
+        const data = JSON.parse(item.content || "{}");
+
+        if (data && data._saemiraeReport === true) {
+            return data;
+        }
+    } catch {}
+
+    return {};
+}
+
+/* 파일 주소 */
+
+function getReportFileURL(fileId) {
+    return `${SAEMIRAE_API}/api/files/${encodeURIComponent(fileId)}`;
+}
+
+/* 날짜 표시 */
+
+function formatReportDate(value) {
+    if (!value) return "";
+
+    const parts = String(value).split("-");
+
+    if (parts.length === 3) {
+        return `${parts[0]}.${parts[1]}.${parts[2]}`;
+    }
+
+    return value;
+}
+
+/* 보고서 카드 생성 */
+
+function createReportCard(item) {
+    const meta = getHomepageReportMeta(item);
+
+    const card = document.createElement("a");
+
+    card.className = "report-card reveal";
+    card.href = meta.pdfFileId
+        ? getReportFileURL(meta.pdfFileId)
+        : "#";
+
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+
+    if (!meta.pdfFileId) {
+        card.addEventListener("click", event => {
+            event.preventDefault();
+        });
+    }
+
+    if (meta.coverFileId) {
+        const image = document.createElement("img");
+
+        image.src = getReportFileURL(meta.coverFileId);
+        image.alt = `${item.title || "연구보고서"} 표지`;
+        image.loading = "lazy";
+
+        image.onerror = () => {
+            image.removeAttribute("src");
+            image.alt = "표지 이미지를 불러올 수 없습니다.";
+        };
+
+        card.appendChild(image);
+    } else {
+        const placeholder = document.createElement("div");
+
+        placeholder.style.height = "230px";
+        placeholder.style.background = "#EDF5F5";
+        placeholder.style.display = "flex";
+        placeholder.style.alignItems = "center";
+        placeholder.style.justifyContent = "center";
+        placeholder.style.color = "#7B9295";
+        placeholder.textContent = "RESEARCH REPORT";
+
+        card.appendChild(placeholder);
+    }
+
+    const content = createTextElement(
+        "div",
+        "report-card-content"
+    );
+
+    const keywords = createTextElement(
+        "div",
+        "report-card-keywords",
+        meta.keywords || "연구보고서"
+    );
+
+    const title = createTextElement(
+        "h3",
+        "",
+        item.title || "제목 없음"
+    );
+
+    const metaArea = createTextElement(
+        "div",
+        "report-card-meta"
+    );
+
+    const author = createTextElement(
+        "span",
+        "",
+        item.author || "새미래연구원"
+    );
+
+    const date = createTextElement(
+        "span",
+        "",
+        formatReportDate(meta.reportDate)
+    );
+
+    metaArea.append(author, date);
+    content.append(keywords, title, metaArea);
+
+    card.appendChild(content);
+
+    return card;
+}
+
+/* 자료 불러오기 */
+
+async function loadHomepageData(type, containerId) {
+    const container = document.getElementById(containerId);
+
+    if (!container) {
+        console.error("자료 표시 영역을 찾을 수 없습니다:", containerId);
+        return;
+    }
+
+    try {
+        const response = await fetch(`${SAEMIRAE_API}/api/${type}`);
+
+        if (!response.ok) {
+            throw new Error(`서버 오류: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (!result.success || !Array.isArray(result.items)) {
+            throw new Error("서버 응답 형식이 올바르지 않습니다.");
+        }
+
+        container.replaceChildren();
+
+        if (result.items.length === 0) {
+            const empty = createTextElement(
+                "div",
+                "data-empty",
+                type === "reports"
+                    ? "등록된 연구 보고서가 없습니다."
+                    : "등록된 정책 브리핑이 없습니다."
+            );
+
+            container.appendChild(empty);
+            return;
+        }
+
+        /* 연구보고서 카드 */
+
+        if (type === "reports") {
+            container.classList.add("report-grid");
+
+            result.items.slice(0, 6).forEach(item => {
+                const card = createReportCard(item);
+                container.appendChild(card);
+            });
+
+        } else {
+            /* 정책 브리핑은 기존 목록 디자인 유지 */
+
+            container.classList.remove("report-grid");
+
+            result.items.slice(0, 6).forEach(item => {
+                const article = createTextElement(
+                    "article",
+                    "briefing-item"
+                );
+
+                const left = createTextElement(
+                    "div",
+                    "briefing-left"
+                );
+
+                const tag = createTextElement(
+                    "span",
+                    "briefing-tag",
+                    item.category || "정책 브리핑"
+                );
+
+                const title = createTextElement(
+                    "span",
+                    "briefing-title",
+                    item.title || "제목 없음"
+                );
+
+                left.append(tag, title);
+
+                const date = createTextElement(
+                    "span",
+                    "briefing-date",
+                    item.author || "새미래연구원"
+                );
+
+                article.append(left, date);
+                container.appendChild(article);
+            });
+        }
+
+        observeRevealElements(container);
+
+    } catch (error) {
+        console.error(`${type} 자료 불러오기 오류:`, error);
+
+        container.replaceChildren();
+
+        const message = createTextElement(
+            "div",
+            "data-empty data-error",
+            "자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
+        );
+
+        container.appendChild(message);
+    }
+}
+
+/* 페이지 초기화 */
+
+function initializeHomepage() {
+
+    observeRevealElements(document);
+
+    loadHomepageData("reports", "reportContainer");
+    loadHomepageData("briefings", "briefingContainer");
+    loadProjectStatistics();
+
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeHomepage);
+} else {
+    initializeHomepage();
+}
+
+/* 정책 공동 개발 현황 불러오기 */
+
+async function loadProjectStatistics() {
+
+    const totalElement = document.getElementById("totalProjects");
+    const developingElement = document.getElementById("developingProjects");
+
+    try {
+
+        const response = await fetch(
+            `${SAEMIRAE_API}/api/projects`,
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("정책 데이터를 불러오지 못했습니다.");
+        }
+
+        const result = await response.json();
+
+        // API 응답 형태에 대응
+        const projects = Array.isArray(result)
+            ? result
+            : result.projects || result.items || [];
+
+        // 전체 등록 정책 수
+        const totalCount = projects.length;
+
+        // 개발 중인 정책 수
+        const developingCount = projects.filter(project =>
+            project.status === "developing"
+        ).length;
+
+        totalElement.innerHTML =
+            `${totalCount}<span>건</span>`;
+
+        developingElement.innerHTML =
+            `${developingCount}<span>건</span>`;
+
+    } catch (error) {
+
+        console.error("정책 현황 불러오기 오류:", error);
+
+        totalElement.innerHTML = `--<span>건</span>`;
+        developingElement.innerHTML = `--<span>건</span>`;
+
+    }
+}
+</script>
+</body>
+</html>

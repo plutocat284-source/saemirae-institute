@@ -1,0 +1,2410 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관리자 | 새미래연구원</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --main: #51BDC5;
+    --main-dark: #329DA6;
+    --navy: #1D559C;
+    --text: #26343C;
+    --gray: #7B878D;
+    --bg: #F4F8F9;
+    --border: #E5ECEE;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+header {
+    height: 78px;
+    background: white;
+    border-bottom: 3px solid var(--main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+}
+
+.logo img {
+    width: 175px;
+    max-height: 58px;
+    object-fit: contain;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-right a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.logout-button {
+    background: var(--main);
+    border: none;
+    padding: 9px 16px;
+    border-radius: 5px;
+    color: white;
+}
+
+/* LOGIN */
+
+.login-wrap {
+    min-height: calc(100vh - 78px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 45px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.05);
+}
+
+.login-card h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* LAYOUT */
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 25px 80px;
+}
+
+.page-title {
+    margin-bottom: 30px;
+}
+
+.page-title h1 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 25px;
+}
+
+.sidebar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    height: fit-content;
+}
+
+.sidebar-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #A0AAAE;
+    padding: 12px 10px;
+    letter-spacing: 1px;
+}
+
+.menu-button {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    padding: 14px 12px;
+    border-radius: 6px;
+    color: #58666C;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.menu-button:hover,
+.menu-button.active {
+    background: #E5F7F8;
+    color: var(--main-dark);
+}
+
+.content-panel {
+    min-width: 0;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    font-size: 23px;
+}
+
+.panel-heading p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* BOX */
+
+.box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.box h3 {
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    border: 1px solid #DDE5E8;
+    border-radius: 6px;
+    padding: 13px 14px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    transition: .2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--main);
+    box-shadow: 0 0 0 3px rgba(81,189,197,.12);
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.help {
+    display: block;
+    font-size: 12px;
+    color: #89959A;
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.checkbox-row input {
+    accent-color: var(--main-dark);
+}
+
+/* FILE UPLOAD */
+
+.file-input {
+    background: #F7FBFB !important;
+    border: 1px dashed #9BCFD2 !important;
+    padding: 17px !important;
+    cursor: pointer;
+}
+
+.file-status {
+    margin-top: 9px;
+    padding: 11px 13px;
+    border-radius: 6px;
+    background: #F1F7F7;
+    color: #64767B;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.file-status.selected {
+    background: #E9F8F5;
+    color: #27815E;
+}
+
+.upload-progress {
+    width: 100%;
+    height: 7px;
+    background: #E9EEEE;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.upload-progress div {
+    height: 100%;
+    width: 0%;
+    background: var(--main);
+    transition: width .2s;
+}
+
+/* BUTTONS */
+
+.btn {
+    border: none;
+    border-radius: 5px;
+    padding: 12px 19px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--main);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--main-dark);
+}
+
+.btn-secondary {
+    background: #EEF2F3;
+    color: #536168;
+}
+
+.btn-danger {
+    background: #FFF0EF;
+    color: #C65C52;
+}
+
+.btn-small {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.form-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+/* PREVIEW */
+
+.preview-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 17px;
+    background: #F7FAFA;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.preview-area img {
+    width: 115px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #E7EEEE;
+}
+
+.preview-placeholder {
+    width: 115px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E7EEEE;
+    color: #8A999D;
+    font-size: 12px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* LIST */
+
+.item-list {
+    display: grid;
+    gap: 12px;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+.list-info {
+    min-width: 0;
+}
+
+.list-info strong {
+    display: block;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.list-info span {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+.list-actions {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #E8F7F1;
+    color: #268765;
+}
+
+.status.private {
+    background: #F0F1F2;
+    color: #78838A;
+}
+
+.empty {
+    text-align: center;
+    color: var(--gray);
+    padding: 40px 15px;
+    background: #F8FAFA;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.message {
+    padding: 13px 15px;
+    border-radius: 6px;
+    margin-bottom: 17px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+}
+
+.message.error {
+    display: block;
+    background: #FFF0EF;
+    color: #B84E45;
+}
+
+.message.success {
+    display: block;
+    background: #EAF8F1;
+    color: #27815E;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #99A5AA;
+    font-size: 12px;
+}
+
+
+/* POLICY SUBMISSIONS */
+.submission-layout {
+    display: grid;
+    grid-template-columns: minmax(250px, .8fr) minmax(0, 1.4fr);
+    gap: 18px;
+    align-items: start;
+}
+.submission-list {
+    display: grid;
+    gap: 9px;
+}
+.submission-row {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    padding: 15px;
+    cursor: pointer;
+}
+.submission-row.active {
+    border-color: var(--main-dark);
+    background: #F1FAFA;
+}
+.submission-row strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+.submission-row span {
+    color: var(--gray);
+    font-size: 12px;
+}
+.submission-detail {
+    min-width: 0;
+}
+.submission-original {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #F7FAFA;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 15px;
+    color: #536168;
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 18px;
+}
+.submission-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #FFF5D9;
+    color: #95630B;
+}
+.submission-status.approved {
+    background: #E8F7F1;
+    color: #268765;
+}
+.submission-status.rejected {
+    background: #FFF0EF;
+    color: #C65C52;
+}
+@media (max-width: 800px) {
+    .submission-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 800px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: flex;
+        gap: 5px;
+        overflow-x: auto;
+    }
+
+    .sidebar-title {
+        display: none;
+    }
+
+    .menu-button {
+        white-space: nowrap;
+        width: auto;
+        margin: 0;
+    }
+}
+
+@media (max-width: 550px) {
+    header {
+        padding: 0 5%;
+    }
+
+    .logo img {
+        width: 135px;
+    }
+
+    main {
+        padding: 30px 15px 60px;
+    }
+
+    .box {
+        padding: 19px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .list-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .login-card {
+        padding: 30px 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="새미래연구원">
+    </a>
+
+    <div class="header-right">
+        <a href="index.html">홈페이지</a>
+        <button class="logout-button hidden" id="logoutButton">로그아웃</button>
+    </div>
+</header>
+
+<!-- LOGIN -->
+
+<div class="login-wrap" id="loginScreen">
+    <div class="login-card">
+        <h1>관리자 로그인</h1>
+        <p>새미래연구원 콘텐츠 관리 시스템입니다.</p>
+
+        <div class="message" id="loginMessage"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="password">관리자 비밀번호</label>
+                <input
+                    type="password"
+                    id="password"
+                    required
+                    placeholder="비밀번호를 입력하세요"
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%">
+                로그인
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+
+<main id="dashboard" class="hidden">
+
+    <div class="page-title">
+        <h1>관리자 대시보드</h1>
+        <p>새미래연구원의 연구보고서와 정책 브리핑을 관리합니다.</p>
+    </div>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="sidebar-title">CONTENTS MANAGEMENT</div>
+
+            <button class="menu-button active" data-panel="reportsPanel">
+                연구보고서 관리
+            </button>
+
+            <button class="menu-button" data-panel="briefingsPanel">
+                정책 브리핑 관리
+            </button>
+
+<button class="menu-button" data-panel="projectsPanel">
+    정책 공동 개발 관리
+</button>
+
+<button class="menu-button" data-panel="submissionsPanel">
+    정책 제안 접수·심사
+</button>
+
+        </aside>
+
+        <div class="content-panel">
+
+            <!-- REPORTS -->
+
+            <section class="panel active" id="reportsPanel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>연구보고서 관리</h2>
+                        <p>PC에서 표지 이미지와 PDF를 직접 업로드합니다.</p>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h3 id="reportFormTitle">새 연구보고서 등록</h3>
+
+                    <div class="message" id="reportMessage"></div>
+
+                    <form id="reportForm">
+
+                        <input type="hidden" id="reportId">
+
+                        <div class="form-grid">
+
+                            <div class="form-group full">
+                                <label for="reportTitle">보고서 제목 *</label>
+                                <input
+                                    id="reportTitle"
+                                    required
+                                    maxlength="200"
+                                    placeholder="연구보고서 제목을 입력하세요"
+                                >
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="reportKeywords">핵심 키워드 *</label>
+                                <input
+                                    id="reportKeywords"
+                                    required
+                                    maxlength="1000"
+                                    placeholder="예: 미래전략, 경제정책, 청년"
+                                >
+                                <span class="help">여러 키워드는 쉼표(,)로 구분하세요.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reportAuthor">작성자 *</label>
+                                <input
+                                    id="reportAuthor"
+                                    required
+                                    maxlength="100"
+                                    placeholder="작성자 또는 연구팀"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reportDate">발행 날짜 *</label>
+                                <input type="date" id="reportDate" required>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="coverFile">보고서 표지 이미지 *</label>
+                                <input
+                                    type="file"
+                                    id="coverFile"
+                                    class="file-input"
+                                    accept="image/jpeg,image/png,image/webp"
+                                >
+                                <span class="help">
+                                    JPG, PNG, WebP 형식 / 최대 5MB
+                                </span>
+                                <div class="file-status" id="coverStatus">
+                                    아직 표지 이미지가 선택되지 않았습니다.
+                                </div>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="pdfFile">보고서 PDF *</label>
+                                <input
+                                    type="file"
+                                    id="pdfFile"
+                                    class="file-input"
+                                    accept="application/pdf,.pdf"
+                                >
+                                <span class="help">
+                                    PDF 형식 / 최대 20MB
+                                </span>
+                                <div class="file-status" id="pdfStatus">
+                                    아직 PDF 파일이 선택되지 않았습니다.
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label>표지 이미지 미리보기</label>
+
+                            <div class="preview-area">
+                                <div class="preview-placeholder" id="coverPlaceholder">
+                                    표지 이미지
+                                </div>
+
+                                <img
+                                    id="coverPreview"
+                                    class="hidden"
+                                    alt="보고서 표지 미리보기"
+                                >
+
+                                <div>
+                                    <strong>표지 이미지 확인</strong>
+                                    <p class="help" id="previewDescription">
+                                        이미지 파일을 선택하면 미리보기가 표시됩니다.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-row">
+                            <input type="checkbox" id="reportPublished" checked>
+                            <label for="reportPublished">홈페이지에 공개</label>
+                        </div>
+
+                        <div class="upload-progress hidden" id="uploadProgress">
+                            <div id="uploadProgressBar"></div>
+                        </div>
+
+                        <p class="help" id="uploadStatus" aria-live="polite"></p>
+
+                        <div class="form-actions" style="margin-top:25px">
+                            <button type="submit" class="btn btn-primary" id="reportSubmit">
+                                연구보고서 등록
+                            </button>
+
+                            <button type="button" class="btn btn-secondary hidden" id="reportCancel">
+                                수정 취소
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="box">
+                    <h3>등록된 연구보고서</h3>
+                    <div class="item-list" id="reportList">
+                        <div class="empty">자료를 불러오는 중입니다.</div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- BRIEFINGS -->
+
+            <section class="panel" id="briefingsPanel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>정책 브리핑 관리</h2>
+                        <p>기존 정책 브리핑 등록 및 관리 기능입니다.</p>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h3 id="briefingFormTitle">새 정책 브리핑 등록</h3>
+
+                    <div class="message" id="briefingMessage"></div>
+
+                    <form id="briefingForm">
+
+                        <input type="hidden" id="briefingId">
+
+                        <div class="form-group">
+                            <label for="briefingTitle">제목 *</label>
+                            <input id="briefingTitle" required maxlength="200">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="briefingSummary">요약 *</label>
+                            <textarea id="briefingSummary" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="briefingContent">본문</label>
+                            <textarea id="briefingContent"></textarea>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="briefingCategory">분류</label>
+                                <input id="briefingCategory" placeholder="정책 브리핑">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="briefingAuthor">작성자</label>
+                                <input id="briefingAuthor" placeholder="새미래연구원">
+                            </div>
+
+                        </div>
+
+                        <div class="checkbox-row">
+                            <input type="checkbox" id="briefingPublished" checked>
+                            <label for="briefingPublished">홈페이지에 공개</label>
+                        </div>
+
+                        <div class="form-actions" style="margin-top:25px">
+                            <button type="submit" class="btn btn-primary">
+                                브리핑 등록
+                            </button>
+
+                            <button type="button" class="btn btn-secondary hidden" id="briefingCancel">
+                                수정 취소
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="box">
+                    <h3>등록된 정책 브리핑</h3>
+                    <div class="item-list" id="briefingList">
+                        <div class="empty">자료를 불러오는 중입니다.</div>
+                    </div>
+                </div>
+
+            </section>
+<!-- POLICY PROJECTS -->
+
+<section class="panel" id="projectsPanel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>정책 공동 개발 관리</h2>
+            <p>회원들과 함께 개발할 정책을 등록하고 관리합니다.</p>
+        </div>
+    </div>
+
+    <div class="box">
+        <h3 id="projectFormTitle">새 정책 공동 개발안 등록</h3>
+
+        <div class="message" id="projectMessage"></div>
+
+        <form id="projectForm">
+            <input type="hidden" id="projectId">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label for="projectTitle">정책명 *</label>
+                    <input id="projectTitle" required maxlength="200"
+                           placeholder="정책 공동 개발안의 제목">
+                </div>
+
+                <div class="form-group">
+                    <label for="projectCategory">정책 분야</label>
+                    <input id="projectCategory" placeholder="예: 경제, 교육, 과학기술">
+                </div>
+
+                <div class="form-group">
+                    <label for="projectProposer">제안자</label>
+                    <input id="projectProposer" placeholder="예: 새미래연구원">
+                </div>
+
+                <div class="form-group">
+                    <label for="projectDate">등록 날짜</label>
+                    <input type="date" id="projectDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="projectStatus">개발 상태</label>
+                    <select id="projectStatus">
+                        <option value="developing">개발 진행 중</option>
+                        <option value="completed">개발 완료</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectRecruitment">참여자 모집</label>
+                    <select id="projectRecruitment">
+                        <option value="open">모집 중</option>
+                        <option value="closed">모집 마감</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectCompletedDate">완료 날짜</label>
+                    <input type="date" id="projectCompletedDate">
+                </div>
+
+                <div class="form-group full">
+                    <label for="projectDescription">정책 소개 *</label>
+                    <textarea id="projectDescription" required
+                              placeholder="정책 공동 개발의 취지와 배경을 입력하세요."></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <label for="projectContent">세부 내용</label>
+                    <textarea id="projectContent"
+                              placeholder="구체적인 정책 내용과 개발 방향을 입력하세요."></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <label for="projectTarget">정책 목표</label>
+                    <textarea id="projectTarget"
+                              placeholder="이 정책을 통해 달성하고자 하는 목표"></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <label for="projectParticipation">참여 방법</label>
+                    <textarea id="projectParticipation"
+                              placeholder="참여자가 수행할 활동이나 참여 방법"></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <label for="projectKeywords">핵심 키워드</label>
+                    <input id="projectKeywords"
+                           placeholder="예: 청년, 경제, AI, 미래산업">
+                    <span class="help">여러 키워드는 쉼표(,)로 구분하세요.</span>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="projectSubmit">
+                    공동 개발안 등록
+                </button>
+
+                <button type="button" class="btn btn-secondary hidden"
+                        id="projectCancel">
+                    수정 취소
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="box">
+        <h3>등록된 정책 공동 개발안</h3>
+        <div class="item-list" id="projectList">
+            <div class="empty">자료를 불러오는 중입니다.</div>
+        </div>
+    </div>
+
+</section>
+
+<!-- POLICY SUBMISSIONS -->
+<section class="panel" id="submissionsPanel">
+    <div class="panel-heading">
+        <div>
+            <h2>정책 제안 접수·심사</h2>
+            <p>참여 페이지에서 제출된 정책 제안을 검토하고, 수정·승인·반려합니다.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="refreshSubmissions">새로고침</button>
+    </div>
+
+    <div class="message" id="submissionMessage"></div>
+
+    <div class="submission-layout">
+        <div class="box">
+            <h3>접수된 제안 목록</h3>
+            <div class="submission-list" id="submissionList">
+                <div class="empty">접수 내역을 불러오는 중입니다.</div>
+            </div>
+        </div>
+
+        <div class="box submission-detail" id="submissionDetail">
+            <div class="empty">왼쪽 목록에서 제안을 선택하면 상세 내용이 표시됩니다.</div>
+            <form id="submissionForm" class="hidden">
+                <input type="hidden" id="submissionId">
+
+                <h3>참여자가 처음 제출한 원본</h3>
+                <div class="submission-original" id="submissionOriginal"></div>
+
+                <h3>관리자 검토 및 수정</h3>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="submissionTitle">정책 제안 제목 *</label>
+                        <input id="submissionTitle" maxlength="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="submissionCategory">정책 분야 *</label>
+                        <input id="submissionCategory" maxlength="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="submissionProposer">제안자</label>
+                        <input id="submissionProposer" maxlength="40">
+                    </div>
+                    <div class="form-group full">
+                        <label for="submissionProblem">정책이 필요한 이유 *</label>
+                        <textarea id="submissionProblem" required></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <label for="submissionSolution">제안하는 정책의 내용 *</label>
+                        <textarea id="submissionSolution" required></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <label for="submissionEffect">기대 효과</label>
+                        <textarea id="submissionEffect"></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <label for="submissionEmail">연락 이메일 (열람 전용)</label>
+                        <input id="submissionEmail" type="email" readonly>
+                    </div>
+                    <div class="form-group full">
+                        <label for="submissionAdminNote">관리자 메모 / 반려 사유</label>
+                        <textarea id="submissionAdminNote" placeholder="내부 검토 메모 또는 반려 사유"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">수정 내용 저장</button>
+                    <button type="button" class="btn btn-primary" id="approveSubmission">승인하고 참여 페이지에 반영</button>
+                    <button type="button" class="btn btn-danger" id="rejectSubmission">반려</button>
+                </div>
+                <p class="help">승인하면 수정된 제목·분야·소개·정책 내용이 정책 공동 개발 목록에 등록됩니다. 연락 이메일은 공개되지 않습니다.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+    COPYRIGHT ©2026 새미래연구원 ALL RIGHTS RESERVED.
+</footer>
+
+<script>
+const API = "https://saemirae-api.plutocat284.workers.dev";
+const TOKEN_KEY = "saemirae_admin_token";
+
+const CHUNK_SIZE = 1024 * 1024;
+const MAX_PDF_SIZE = 20 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+let token = sessionStorage.getItem(TOKEN_KEY);
+let editingReportMeta = null;
+let uploading = false;
+
+/* 공통 API 요청 */
+
+async function apiRequest(path, options = {}) {
+    const headers = {
+        ...(options.headers || {})
+    };
+
+    if (options.body !== undefined &&
+        !(options.body instanceof FormData)) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    if (token) {
+        headers.Authorization = `Bearer ${token}`;
+    }
+
+    const response = await fetch(API + path, {
+        ...options,
+        headers
+    });
+
+    let result;
+
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error("서버 응답을 읽을 수 없습니다.");
+    }
+
+    if (!response.ok || result.success === false) {
+        if (response.status === 401 || response.status === 403) {
+            logout();
+        }
+
+        throw new Error(result.message || "요청을 처리하지 못했습니다.");
+    }
+
+    return result;
+}
+
+/* 파일 업로드 */
+
+async function uploadFile(file, kind, progressCallback) {
+    if (!file) {
+        throw new Error("업로드할 파일이 선택되지 않았습니다.");
+    }
+
+    const allowedTypes = {
+        image: ["image/jpeg", "image/png", "image/webp"],
+        pdf: ["application/pdf"]
+    };
+
+    const maxSize = kind === "pdf"
+        ? MAX_PDF_SIZE
+        : MAX_IMAGE_SIZE;
+
+    if (!allowedTypes[kind].includes(file.type)) {
+        throw new Error(
+            kind === "pdf"
+                ? "PDF 파일만 업로드할 수 있습니다."
+                : "JPG, PNG, WebP 이미지 파일만 업로드할 수 있습니다."
+        );
+    }
+
+    if (file.size <= 0 || file.size > maxSize) {
+        throw new Error(
+            kind === "pdf"
+                ? "PDF 파일은 20MB 이하만 업로드할 수 있습니다."
+                : "표지 이미지는 5MB 이하만 업로드할 수 있습니다."
+        );
+    }
+
+    const fileId = crypto.randomUUID();
+    const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
+
+    for (let index = 0; index < totalChunks; index++) {
+        const start = index * CHUNK_SIZE;
+        const end = Math.min(start + CHUNK_SIZE, file.size);
+        const chunk = file.slice(start, end);
+
+        const form = new FormData();
+
+        form.append("fileId", fileId);
+        form.append("fileName", file.name);
+        form.append("mimeType", file.type);
+        form.append("fileKind", kind);
+        form.append("chunkIndex", String(index));
+        form.append("totalChunks", String(totalChunks));
+        form.append("chunk", chunk, file.name);
+
+        await apiRequest("/api/admin/files/upload", {
+            method: "POST",
+            body: form
+        });
+
+        progressCallback?.(end / file.size);
+    }
+
+    return fileId;
+}
+
+/* 파일 삭제 */
+
+async function deleteStoredFile(fileId) {
+    if (!fileId) return;
+
+    try {
+        await apiRequest(
+            `/api/admin/files/${encodeURIComponent(fileId)}`,
+            { method: "DELETE" }
+        );
+    } catch (error) {
+        console.warn("파일 정리 실패:", fileId, error);
+    }
+}
+
+/* 화면 전환 */
+
+function showDashboard() {
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("logoutButton").classList.remove("hidden");
+
+    loadReports();
+    loadBriefings();
+    loadProjects();
+    loadSubmissions();
+}
+
+function logout() {
+    if (token) {
+        fetch(API + "/api/logout", {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }).catch(() => {});
+    }
+
+    token = null;
+    sessionStorage.removeItem(TOKEN_KEY);
+
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
+    document.getElementById("logoutButton").classList.add("hidden");
+}
+
+document.getElementById("logoutButton")
+    .addEventListener("click", logout);
+
+/* 로그인 */
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const message = document.getElementById("loginMessage");
+    message.className = "message";
+    message.textContent = "";
+
+    try {
+        const result = await apiRequest("/api/login", {
+            method: "POST",
+            body: JSON.stringify({
+                password: document.getElementById("password").value
+            })
+        });
+
+        if (!result.token) {
+            throw new Error("로그인 토큰을 받지 못했습니다.");
+        }
+
+        token = result.token;
+        sessionStorage.setItem(TOKEN_KEY, token);
+
+        document.getElementById("password").value = "";
+        showDashboard();
+
+    } catch (error) {
+        message.className = "message error";
+        message.textContent = error.message;
+    }
+});
+
+/* 기존 로그인 토큰 확인 */
+
+async function checkSession() {
+    if (!token) return;
+
+    try {
+        await apiRequest("/api/admin/reports");
+        showDashboard();
+    } catch (error) {
+        console.error("세션 확인:", error);
+        sessionStorage.removeItem(TOKEN_KEY);
+        token = null;
+    }
+}
+
+/* 메뉴 */
+
+document.querySelectorAll(".menu-button").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".menu-button").forEach(item =>
+            item.classList.remove("active")
+        );
+
+        document.querySelectorAll(".panel").forEach(panel =>
+            panel.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        document.getElementById(button.dataset.panel).classList.add("active");
+    });
+});
+
+/* 메시지 */
+
+function showMessage(id, text, type = "success") {
+    const element = document.getElementById(id);
+    element.textContent = text;
+    element.className = "message " + type;
+
+    setTimeout(() => {
+        element.className = "message";
+    }, 4500);
+}
+
+/* 안전한 텍스트 표시 */
+
+function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+
+    return element;
+}
+
+/* 보고서 메타데이터 */
+
+function getReportMeta(item) {
+    try {
+        const parsed = JSON.parse(item.content || "{}");
+
+        if (parsed && parsed._saemiraeReport === true) {
+            return parsed;
+        }
+    } catch {}
+
+    return {};
+}
+
+/* 파일 URL */
+
+function fileURL(fileId) {
+    return `${API}/api/files/${encodeURIComponent(fileId)}`;
+}
+
+/* 보고서 목록 */
+
+async function loadReports() {
+    const list = document.getElementById("reportList");
+
+    list.replaceChildren(
+        makeElement("div", "empty", "자료를 불러오는 중입니다.")
+    );
+
+    try {
+        const result = await apiRequest("/api/admin/reports");
+
+        list.replaceChildren();
+
+        const items = result.items || [];
+
+        if (!items.length) {
+            list.appendChild(
+                makeElement("div", "empty", "등록된 연구보고서가 없습니다.")
+            );
+            return;
+        }
+
+        items.forEach(item => {
+            const meta = getReportMeta(item);
+
+            const row = makeElement("div", "list-item");
+            const info = makeElement("div", "list-info");
+
+            info.appendChild(
+                makeElement("strong", "", item.title || "제목 없음")
+            );
+
+            info.appendChild(
+                makeElement(
+                    "span",
+                    "",
+                    `${meta.keywords || "키워드 없음"} · ${meta.reportDate || ""} · ${item.author || ""}`
+                )
+            );
+
+            const status = makeElement(
+                "span",
+                "status" + (Number(item.published) ? "" : " private"),
+                Number(item.published) ? "공개" : "비공개"
+            );
+
+            info.appendChild(document.createElement("br"));
+            info.appendChild(status);
+
+            const actions = makeElement("div", "list-actions");
+
+            const edit = makeElement(
+                "button",
+                "btn btn-secondary btn-small",
+                "수정"
+            );
+
+            edit.type = "button";
+            edit.addEventListener("click", () => editReport(item));
+
+            const remove = makeElement(
+                "button",
+                "btn btn-danger btn-small",
+                "삭제"
+            );
+
+            remove.type = "button";
+            remove.addEventListener("click", () => deleteReport(item));
+
+            actions.append(edit, remove);
+            row.append(info, actions);
+            list.appendChild(row);
+        });
+
+    } catch (error) {
+        list.replaceChildren(makeElement("div", "empty", error.message));
+    }
+}
+
+/* 파일 선택 상태 표시 */
+
+function updateFileStatus(inputId, statusId, kind) {
+    const input = document.getElementById(inputId);
+    const status = document.getElementById(statusId);
+    const file = input.files[0];
+
+    if (file) {
+        status.textContent =
+            `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)}MB`;
+
+        status.classList.add("selected");
+    } else {
+        status.textContent = kind === "pdf"
+            ? "아직 PDF 파일이 선택되지 않았습니다."
+            : "아직 표지 이미지가 선택되지 않았습니다.";
+
+        status.classList.remove("selected");
+    }
+}
+
+/* 표지 미리보기 */
+
+function updateCoverPreview() {
+    const input = document.getElementById("coverFile");
+    const image = document.getElementById("coverPreview");
+    const placeholder = document.getElementById("coverPlaceholder");
+    const description = document.getElementById("previewDescription");
+
+    const file = input.files[0];
+
+    if (!file) {
+        image.classList.add("hidden");
+        image.removeAttribute("src");
+        placeholder.classList.remove("hidden");
+
+        description.textContent = editingReportMeta?.coverFileId
+            ? "기존 표지 이미지가 유지됩니다. 새 이미지를 선택하면 교체됩니다."
+            : "이미지 파일을 선택하면 미리보기가 표시됩니다.";
+
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        image.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+        placeholder.textContent = "이미지 파일을 선택해 주세요.";
+        return;
+    }
+
+    const objectURL = URL.createObjectURL(file);
+
+    image.onload = () => URL.revokeObjectURL(objectURL);
+    image.onerror = () => {
+        image.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+        placeholder.textContent = "이미지를 미리 볼 수 없습니다.";
+    };
+
+    image.src = objectURL;
+    image.classList.remove("hidden");
+    placeholder.classList.add("hidden");
+
+    description.textContent = file.name;
+}
+
+document.getElementById("coverFile").addEventListener("change", () => {
+    updateFileStatus("coverFile", "coverStatus", "image");
+    updateCoverPreview();
+});
+
+document.getElementById("pdfFile").addEventListener("change", () => {
+    updateFileStatus("pdfFile", "pdfStatus", "pdf");
+});
+
+/* 업로드 진행률 */
+
+function setProgress(value, text) {
+    const progress = document.getElementById("uploadProgress");
+    const bar = document.getElementById("uploadProgressBar");
+    const status = document.getElementById("uploadStatus");
+
+    progress.classList.remove("hidden");
+    bar.style.width = `${Math.max(0, Math.min(100, value))}%`;
+    status.textContent = text;
+}
+
+function hideProgress() {
+    document.getElementById("uploadProgress").classList.add("hidden");
+    document.getElementById("uploadProgressBar").style.width = "0%";
+    document.getElementById("uploadStatus").textContent = "";
+}
+
+/* 보고서 등록 / 수정 */
+
+document.getElementById("reportForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (uploading) return;
+
+    const submit = document.getElementById("reportSubmit");
+    const id = document.getElementById("reportId").value;
+
+    const uploadedIds = [];
+
+    uploading = true;
+    submit.disabled = true;
+
+    try {
+        const title = document.getElementById("reportTitle").value.trim();
+        const keywords = document.getElementById("reportKeywords").value.trim();
+        const author = document.getElementById("reportAuthor").value.trim();
+        const reportDate = document.getElementById("reportDate").value;
+
+        const coverFile = document.getElementById("coverFile").files[0];
+        const pdfFile = document.getElementById("pdfFile").files[0];
+
+        if (!title || !keywords || !author || !reportDate) {
+            throw new Error("필수 항목을 모두 입력하세요.");
+        }
+
+        if (!id && !coverFile) {
+            throw new Error("표지 이미지를 선택해 주세요.");
+        }
+
+        if (!id && !pdfFile) {
+            throw new Error("PDF 파일을 선택해 주세요.");
+        }
+
+        let coverFileId = editingReportMeta?.coverFileId || "";
+        let pdfFileId = editingReportMeta?.pdfFileId || "";
+
+        const oldCoverFileId = coverFileId;
+        const oldPdfFileId = pdfFileId;
+
+        if (coverFile) {
+            setProgress(0, "표지 이미지를 업로드하고 있습니다.");
+
+            coverFileId = await uploadFile(
+                coverFile,
+                "image",
+                progress => {
+                    setProgress(
+                        progress * 45,
+                        `표지 이미지 업로드 중 · ${Math.round(progress * 100)}%`
+                    );
+                }
+            );
+
+            uploadedIds.push(coverFileId);
+        }
+
+        if (pdfFile) {
+            setProgress(45, "보고서 PDF를 업로드하고 있습니다.");
+
+            pdfFileId = await uploadFile(
+                pdfFile,
+                "pdf",
+                progress => {
+                    setProgress(
+                        45 + progress * 50,
+                        `PDF 업로드 중 · ${Math.round(progress * 100)}%`
+                    );
+                }
+            );
+
+            uploadedIds.push(pdfFileId);
+        }
+
+        if (!coverFileId || !pdfFileId) {
+            throw new Error("표지 이미지 또는 PDF 파일 정보가 없습니다.");
+        }
+
+        const metadata = {
+            _saemiraeReport: true,
+            keywords,
+            reportDate,
+            coverFileId,
+            pdfFileId
+        };
+
+        const body = {
+            title,
+            summary: keywords,
+            content: JSON.stringify(metadata),
+            author,
+            category: "연구보고서",
+            published: document.getElementById("reportPublished").checked ? 1 : 0
+        };
+
+        setProgress(98, "보고서 정보를 저장하고 있습니다.");
+
+        const path = id
+            ? `/api/admin/reports/${encodeURIComponent(id)}`
+            : "/api/admin/reports";
+
+        await apiRequest(path, {
+            method: id ? "PUT" : "POST",
+            body: JSON.stringify(body)
+        });
+
+        /* 새 파일이 정상 저장된 뒤 교체된 파일 정리 */
+
+        if (oldCoverFileId && oldCoverFileId !== coverFileId) {
+            await deleteStoredFile(oldCoverFileId);
+        }
+
+        if (oldPdfFileId && oldPdfFileId !== pdfFileId) {
+            await deleteStoredFile(oldPdfFileId);
+        }
+
+        setProgress(100, "등록이 완료되었습니다.");
+
+        showMessage(
+            "reportMessage",
+            id ? "연구보고서가 수정되었습니다." : "연구보고서가 등록되었습니다."
+        );
+
+        resetReportForm();
+        await loadReports();
+
+    } catch (error) {
+        /* 보고서 저장 실패 시 이번에 올린 파일 정리 */
+
+        for (const fileId of uploadedIds) {
+            await deleteStoredFile(fileId);
+        }
+
+        showMessage("reportMessage", error.message, "error");
+
+    } finally {
+        uploading = false;
+        submit.disabled = false;
+
+        setTimeout(hideProgress, 1800);
+    }
+});
+
+/* 보고서 수정 */
+
+function editReport(item) {
+    const meta = getReportMeta(item);
+
+    editingReportMeta = meta;
+
+    document.getElementById("reportId").value = item.id;
+    document.getElementById("reportTitle").value = item.title || "";
+    document.getElementById("reportKeywords").value = meta.keywords || item.summary || "";
+    document.getElementById("reportAuthor").value = item.author || "";
+    document.getElementById("reportDate").value = meta.reportDate || "";
+
+    document.getElementById("coverFile").value = "";
+    document.getElementById("pdfFile").value = "";
+
+    document.getElementById("reportPublished").checked =
+        Number(item.published) === 1;
+
+    updateFileStatus("coverFile", "coverStatus", "image");
+    updateFileStatus("pdfFile", "pdfStatus", "pdf");
+    updateCoverPreview();
+
+    document.getElementById("reportFormTitle").textContent = "연구보고서 수정";
+    document.getElementById("reportSubmit").textContent = "수정 내용 저장";
+    document.getElementById("reportCancel").classList.remove("hidden");
+
+    document.querySelector('[data-panel="reportsPanel"]').click();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* 보고서 삭제 */
+
+async function deleteReport(item) {
+    if (!confirm("이 연구보고서를 삭제할까요?")) return;
+
+    try {
+        await apiRequest(
+            `/api/admin/reports/${encodeURIComponent(item.id)}`,
+            { method: "DELETE" }
+        );
+
+        const meta = getReportMeta(item);
+
+        if (meta.coverFileId) {
+            await deleteStoredFile(meta.coverFileId);
+        }
+
+        if (meta.pdfFileId) {
+            await deleteStoredFile(meta.pdfFileId);
+        }
+
+        showMessage("reportMessage", "연구보고서가 삭제되었습니다.");
+        await loadReports();
+
+    } catch (error) {
+        showMessage("reportMessage", error.message, "error");
+    }
+}
+
+/* 보고서 입력 초기화 */
+
+function resetReportForm() {
+    document.getElementById("reportForm").reset();
+
+    document.getElementById("reportId").value = "";
+    document.getElementById("reportFormTitle").textContent = "새 연구보고서 등록";
+    document.getElementById("reportSubmit").textContent = "연구보고서 등록";
+    document.getElementById("reportCancel").classList.add("hidden");
+
+    editingReportMeta = null;
+
+    document.getElementById("coverPreview").classList.add("hidden");
+    document.getElementById("coverPreview").removeAttribute("src");
+
+    document.getElementById("coverPlaceholder").classList.remove("hidden");
+    document.getElementById("coverPlaceholder").textContent = "표지 이미지";
+
+    updateFileStatus("coverFile", "coverStatus", "image");
+    updateFileStatus("pdfFile", "pdfStatus", "pdf");
+
+    hideProgress();
+}
+
+document.getElementById("reportCancel")
+    .addEventListener("click", resetReportForm);
+
+/* 정책 브리핑 목록 */
+
+async function loadBriefings() {
+    const list = document.getElementById("briefingList");
+
+    list.replaceChildren(
+        makeElement("div", "empty", "자료를 불러오는 중입니다.")
+    );
+
+    try {
+        const result = await apiRequest("/api/admin/briefings");
+
+        list.replaceChildren();
+
+        const items = result.items || [];
+
+        if (!items.length) {
+            list.appendChild(
+                makeElement("div", "empty", "등록된 정책 브리핑이 없습니다.")
+            );
+            return;
+        }
+
+        items.forEach(item => {
+            const row = makeElement("div", "list-item");
+            const info = makeElement("div", "list-info");
+
+            info.appendChild(
+                makeElement("strong", "", item.title || "제목 없음")
+            );
+
+            info.appendChild(
+                makeElement(
+                    "span",
+                    "",
+                    `${item.category || "정책 브리핑"} · ${item.author || ""}`
+                )
+            );
+
+            const status = makeElement(
+                "span",
+                "status" + (Number(item.published) ? "" : " private"),
+                Number(item.published) ? "공개" : "비공개"
+            );
+
+            info.appendChild(document.createElement("br"));
+            info.appendChild(status);
+
+            const actions = makeElement("div", "list-actions");
+
+            const edit = makeElement(
+                "button",
+                "btn btn-secondary btn-small",
+                "수정"
+            );
+
+            edit.type = "button";
+            edit.addEventListener("click", () => editBriefing(item));
+
+            const remove = makeElement(
+                "button",
+                "btn btn-danger btn-small",
+                "삭제"
+            );
+
+            remove.type = "button";
+            remove.addEventListener("click", () => deleteBriefing(item.id));
+
+            actions.append(edit, remove);
+            row.append(info, actions);
+            list.appendChild(row);
+        });
+
+    } catch (error) {
+        list.replaceChildren(makeElement("div", "empty", error.message));
+    }
+}
+
+/* 정책 브리핑 등록 / 수정 */
+
+document.getElementById("briefingForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const id = document.getElementById("briefingId").value;
+
+    const body = {
+        title: document.getElementById("briefingTitle").value.trim(),
+        summary: document.getElementById("briefingSummary").value.trim(),
+        content: document.getElementById("briefingContent").value,
+        category: document.getElementById("briefingCategory").value.trim(),
+        author: document.getElementById("briefingAuthor").value.trim(),
+        published: document.getElementById("briefingPublished").checked ? 1 : 0
+    };
+
+    try {
+        await apiRequest(
+            id
+                ? `/api/admin/briefings/${encodeURIComponent(id)}`
+                : "/api/admin/briefings",
+            {
+                method: id ? "PUT" : "POST",
+                body: JSON.stringify(body)
+            }
+        );
+
+        showMessage(
+            "briefingMessage",
+            id ? "브리핑이 수정되었습니다." : "브리핑이 등록되었습니다."
+        );
+
+        resetBriefingForm();
+        loadBriefings();
+
+    } catch (error) {
+        showMessage("briefingMessage", error.message, "error");
+    }
+});
+
+/* 정책 브리핑 수정 */
+
+function editBriefing(item) {
+    document.getElementById("briefingId").value = item.id;
+    document.getElementById("briefingTitle").value = item.title || "";
+    document.getElementById("briefingSummary").value = item.summary || "";
+    document.getElementById("briefingContent").value = item.content || "";
+    document.getElementById("briefingCategory").value = item.category || "";
+    document.getElementById("briefingAuthor").value = item.author || "";
+
+    document.getElementById("briefingPublished").checked =
+        Number(item.published) === 1;
+
+    document.getElementById("briefingFormTitle").textContent = "정책 브리핑 수정";
+
+    document.querySelector(
+        "#briefingForm button[type='submit']"
+    ).textContent = "수정 내용 저장";
+
+    document.getElementById("briefingCancel").classList.remove("hidden");
+
+    document.querySelector('[data-panel="briefingsPanel"]').click();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* 정책 브리핑 삭제 */
+
+async function deleteBriefing(id) {
+    if (!confirm("이 정책 브리핑을 삭제할까요?")) return;
+
+    try {
+        await apiRequest(
+            `/api/admin/briefings/${encodeURIComponent(id)}`,
+            { method: "DELETE" }
+        );
+
+        showMessage("briefingMessage", "정책 브리핑이 삭제되었습니다.");
+        loadBriefings();
+
+    } catch (error) {
+        showMessage("briefingMessage", error.message, "error");
+    }
+}
+
+function resetBriefingForm() {
+    document.getElementById("briefingForm").reset();
+    document.getElementById("briefingId").value = "";
+
+    document.getElementById("briefingFormTitle").textContent =
+        "새 정책 브리핑 등록";
+
+    document.querySelector(
+        "#briefingForm button[type='submit']"
+    ).textContent = "브리핑 등록";
+
+    document.getElementById("briefingCancel").classList.add("hidden");
+}
+
+document.getElementById("briefingCancel")
+    .addEventListener("click", resetBriefingForm);
+
+
+/* =====================================
+   정책 공동 개발 관리
+===================================== */
+
+/* 정책 목록 불러오기 */
+
+async function loadProjects() {
+    const list = document.getElementById("projectList");
+
+    list.replaceChildren(
+        makeElement("div", "empty", "자료를 불러오는 중입니다.")
+    );
+
+    try {
+        const result = await apiRequest("/api/admin/projects");
+
+        list.replaceChildren();
+
+        const projects = result.projects || [];
+
+        if (!projects.length) {
+            list.appendChild(
+                makeElement("div", "empty", "등록된 정책 공동 개발안이 없습니다.")
+            );
+            return;
+        }
+
+        projects.forEach(project => {
+            const row = makeElement("div", "list-item");
+            const info = makeElement("div", "list-info");
+
+            info.appendChild(
+                makeElement("strong", "", project.title || "제목 없음")
+            );
+
+            info.appendChild(
+                makeElement(
+                    "span",
+                    "",
+                    `${project.category || "분야 미지정"} · ${project.proposer || "제안자 미지정"} · ${project.project_date || ""}`
+                )
+            );
+
+            const status = makeElement(
+                "span",
+                "status" + (project.status === "completed" ? "" : " private"),
+                project.status === "completed" ? "개발 완료" : "개발 진행 중"
+            );
+
+            info.appendChild(document.createElement("br"));
+            info.appendChild(status);
+
+            const recruitment = makeElement(
+                "span",
+                "status" + (project.recruitment_status === "open" ? "" : " private"),
+                project.recruitment_status === "open" ? "참여 모집 중" : "모집 마감"
+            );
+
+            info.appendChild(recruitment);
+
+            const actions = makeElement("div", "list-actions");
+
+            const edit = makeElement(
+                "button",
+                "btn btn-secondary btn-small",
+                "수정"
+            );
+
+            edit.type = "button";
+            edit.addEventListener("click", () => editProject(project));
+
+            const remove = makeElement(
+                "button",
+                "btn btn-danger btn-small",
+                "삭제"
+            );
+
+            remove.type = "button";
+            remove.addEventListener("click", () => deleteProject(project.id));
+
+            actions.append(edit, remove);
+            row.append(info, actions);
+            list.appendChild(row);
+        });
+
+    } catch (error) {
+        list.replaceChildren(
+            makeElement("div", "empty", error.message)
+        );
+    }
+}
+
+
+/* 정책 공동 개발안 등록 및 수정 */
+
+document.getElementById("projectForm").addEventListener(
+    "submit",
+    async event => {
+        event.preventDefault();
+
+        const id = document.getElementById("projectId").value;
+
+        const body = {
+            title: document.getElementById("projectTitle").value.trim(),
+            category: document.getElementById("projectCategory").value.trim(),
+            proposer: document.getElementById("projectProposer").value.trim(),
+            project_date: document.getElementById("projectDate").value,
+            status: document.getElementById("projectStatus").value,
+            recruitment_status: document.getElementById("projectRecruitment").value,
+            completed_date: document.getElementById("projectCompletedDate").value,
+            description: document.getElementById("projectDescription").value.trim(),
+            content: document.getElementById("projectContent").value,
+            target: document.getElementById("projectTarget").value,
+            participation: document.getElementById("projectParticipation").value,
+            keywords: document.getElementById("projectKeywords").value.trim()
+        };
+
+        const submit = document.getElementById("projectSubmit");
+        submit.disabled = true;
+
+        try {
+            await apiRequest(
+                id
+                    ? `/api/admin/projects/${encodeURIComponent(id)}`
+                    : "/api/admin/projects",
+                {
+                    method: id ? "PUT" : "POST",
+                    body: JSON.stringify(body)
+                }
+            );
+
+            showMessage(
+                "projectMessage",
+                id
+                    ? "정책 공동 개발안이 수정되었습니다."
+                    : "정책 공동 개발안이 등록되었습니다."
+            );
+
+            resetProjectForm();
+            await loadProjects();
+
+        } catch (error) {
+            showMessage("projectMessage", error.message, "error");
+
+        } finally {
+            submit.disabled = false;
+        }
+    }
+);
+
+
+/* 정책 공동 개발안 수정 */
+
+function editProject(project) {
+    document.getElementById("projectId").value = project.id;
+    document.getElementById("projectTitle").value = project.title || "";
+    document.getElementById("projectCategory").value = project.category || "";
+    document.getElementById("projectProposer").value = project.proposer || "";
+    document.getElementById("projectDate").value = project.project_date || "";
+    document.getElementById("projectStatus").value = project.status || "developing";
+    document.getElementById("projectRecruitment").value =
+        project.recruitment_status || "open";
+    document.getElementById("projectCompletedDate").value =
+        project.completed_date || "";
+
+    document.getElementById("projectDescription").value =
+        project.description || "";
+    document.getElementById("projectContent").value =
+        project.content || "";
+    document.getElementById("projectTarget").value =
+        project.target || "";
+    document.getElementById("projectParticipation").value =
+        project.participation || "";
+    document.getElementById("projectKeywords").value =
+        project.keywords || "";
+
+    document.getElementById("projectFormTitle").textContent =
+        "정책 공동 개발안 수정";
+
+    document.getElementById("projectSubmit").textContent =
+        "수정 내용 저장";
+
+    document.getElementById("projectCancel").classList.remove("hidden");
+
+    document.querySelector('[data-panel="projectsPanel"]').click();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+/* 정책 공동 개발안 삭제 */
+
+async function deleteProject(id) {
+    if (!confirm("이 정책 공동 개발안을 삭제할까요?")) return;
+
+    try {
+        await apiRequest(
+            `/api/admin/projects/${encodeURIComponent(id)}`,
+            { method: "DELETE" }
+        );
+
+        showMessage(
+            "projectMessage",
+            "정책 공동 개발안이 삭제되었습니다."
+        );
+
+        await loadProjects();
+
+    } catch (error) {
+        showMessage("projectMessage", error.message, "error");
+    }
+}
+
+
+/* 입력 폼 초기화 */
+
+function resetProjectForm() {
+    document.getElementById("projectForm").reset();
+
+    document.getElementById("projectId").value = "";
+
+    document.getElementById("projectFormTitle").textContent =
+        "새 정책 공동 개발안 등록";
+
+    document.getElementById("projectSubmit").textContent =
+        "공동 개발안 등록";
+
+    document.getElementById("projectCancel").classList.add("hidden");
+}
+
+
+document.getElementById("projectCancel")
+    .addEventListener("click", resetProjectForm);
+
+
+/* =====================================
+   정책 제안 접수 및 심사
+===================================== */
+
+let submissionCache = [];
+let selectedSubmissionId = null;
+
+function submissionStatusLabel(status) {
+    return ({
+        pending: "검토 대기",
+        approved: "승인·반영",
+        rejected: "반려"
+    })[status] || status || "상태 미상";
+}
+
+function submissionDate(value) {
+    if (!value) return "";
+    return String(value).replace("T", " ").slice(0, 16);
+}
+
+async function loadSubmissions() {
+    const list = document.getElementById("submissionList");
+    list.replaceChildren(makeElement("div", "empty", "접수 내역을 불러오는 중입니다."));
+
+    try {
+        const result = await apiRequest("/api/admin/submissions");
+        submissionCache = result.submissions || [];
+        list.replaceChildren();
+
+        if (!submissionCache.length) {
+            list.appendChild(makeElement("div", "empty", "접수된 정책 제안이 없습니다."));
+            clearSubmissionDetail();
+            return;
+        }
+
+        submissionCache.forEach(item => {
+            const button = makeElement("button", "submission-row" +
+                (String(item.id) === String(selectedSubmissionId) ? " active" : ""));
+            button.type = "button";
+
+            const title = makeElement("strong", "", item.title || "제목 없음");
+            const meta = makeElement("span", "",
+                `${item.category || "분야 미지정"} · ${item.proposer || "제안자 미상"} · ${submissionDate(item.created_at)}`);
+            const status = makeElement("span", "submission-status " + (item.status || "pending"),
+                submissionStatusLabel(item.status));
+
+            button.append(title, meta, document.createElement("br"), status);
+            button.addEventListener("click", () => selectSubmission(item.id));
+            list.appendChild(button);
+        });
+
+        if (selectedSubmissionId) {
+            const selected = submissionCache.find(item =>
+                String(item.id) === String(selectedSubmissionId));
+            if (selected) fillSubmissionDetail(selected);
+            else clearSubmissionDetail();
+        }
+    } catch (error) {
+        list.replaceChildren(makeElement("div", "empty", error.message));
+    }
+}
+
+function clearSubmissionDetail() {
+    selectedSubmissionId = null;
+    document.getElementById("submissionForm").classList.add("hidden");
+    document.getElementById("submissionDetail").querySelector(".empty")?.remove();
+    const empty = makeElement("div", "empty", "왼쪽 목록에서 제안을 선택하면 상세 내용이 표시됩니다.");
+    document.getElementById("submissionDetail").prepend(empty);
+}
+
+function selectSubmission(id) {
+    selectedSubmissionId = id;
+    const item = submissionCache.find(row => String(row.id) === String(id));
+    if (item) fillSubmissionDetail(item);
+
+    document.querySelectorAll(".submission-row").forEach(row =>
+        row.classList.remove("active"));
+    const index = submissionCache.findIndex(row => String(row.id) === String(id));
+    document.querySelectorAll(".submission-row")[index]?.classList.add("active");
+}
+
+function fillSubmissionDetail(item) {
+    const form = document.getElementById("submissionForm");
+    document.getElementById("submissionDetail").querySelector(".empty")?.remove();
+    form.classList.remove("hidden");
+
+    document.getElementById("submissionId").value = item.id;
+    document.getElementById("submissionTitle").value = item.title || "";
+    document.getElementById("submissionCategory").value = item.category || "";
+    document.getElementById("submissionProposer").value = item.proposer || "";
+    document.getElementById("submissionProblem").value = item.problem || "";
+    document.getElementById("submissionSolution").value = item.solution || "";
+    document.getElementById("submissionEffect").value = item.effect || "";
+    document.getElementById("submissionEmail").value = item.email || "";
+    document.getElementById("submissionAdminNote").value = item.admin_note || "";
+
+    const original = [
+        `제출일: ${submissionDate(item.created_at)}`,
+        `제목: ${item.original_title || item.title || ""}`,
+        `분야: ${item.original_category || item.category || ""}`,
+        `제안자: ${item.original_proposer || item.proposer || ""}`,
+        `이메일: ${item.original_email || item.email || ""}`,
+        "",
+        "[정책이 필요한 이유]",
+        item.original_problem || item.problem || "",
+        "",
+        "[제안하는 정책의 내용]",
+        item.original_solution || item.solution || "",
+        "",
+        "[기대 효과]",
+        item.original_effect || item.effect || ""
+    ].join("\n");
+    document.getElementById("submissionOriginal").textContent = original;
+
+    const approved = item.status === "approved";
+    document.getElementById("approveSubmission").classList.toggle("hidden", approved);
+    document.getElementById("rejectSubmission").classList.toggle("hidden", item.status !== "pending");
+}
+
+function getSubmissionEditBody(status) {
+    return {
+        title: document.getElementById("submissionTitle").value.trim(),
+        category: document.getElementById("submissionCategory").value.trim(),
+        proposer: document.getElementById("submissionProposer").value.trim(),
+        problem: document.getElementById("submissionProblem").value.trim(),
+        solution: document.getElementById("submissionSolution").value.trim(),
+        effect: document.getElementById("submissionEffect").value.trim(),
+        admin_note: document.getElementById("submissionAdminNote").value.trim(),
+        status
+    };
+}
+
+async function updateSubmission(status, successMessage) {
+    const id = document.getElementById("submissionId").value;
+    if (!id) return;
+
+    const body = getSubmissionEditBody(status);
+    if (!body.title || !body.category || !body.problem || !body.solution) {
+        showMessage("submissionMessage", "제목, 분야, 문제점, 정책 내용은 필수입니다.", "error");
+        return;
+    }
+
+    try {
+        await apiRequest(`/api/admin/submissions/${encodeURIComponent(id)}`, {
+            method: "PUT",
+            body: JSON.stringify(body)
+        });
+        showMessage("submissionMessage", successMessage);
+        selectedSubmissionId = id;
+        await loadSubmissions();
+    } catch (error) {
+        showMessage("submissionMessage", error.message, "error");
+    }
+}
+
+document.getElementById("submissionForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const item = submissionCache.find(row =>
+        String(row.id) === String(document.getElementById("submissionId").value));
+    await updateSubmission(item?.status || "pending", "수정 내용이 저장되었습니다.");
+});
+
+document.getElementById("approveSubmission").addEventListener("click", async () => {
+    if (!confirm("관리자가 수정한 내용으로 승인하고 참여 페이지의 정책 공동 개발 목록에 공개할까요?")) return;
+    await updateSubmission("approved", "정책 제안이 승인되어 참여 페이지에 반영되었습니다.");
+});
+
+document.getElementById("rejectSubmission").addEventListener("click", async () => {
+    if (!confirm("이 정책 제안을 반려할까요? 반려된 제안은 참여 페이지에 공개되지 않습니다.")) return;
+    await updateSubmission("rejected", "정책 제안이 반려 처리되었습니다.");
+});
+
+document.getElementById("refreshSubmissions").addEventListener("click", loadSubmissions);
+
+
+/* 시작 */
+
+checkSession();
+</script>
+
+</body>
+</html>

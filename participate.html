@@ -1,0 +1,1548 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="새미래연구원 정책 공동 개발 및 정책 제안">
+<title>새미래연구원</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --main: #51BDC5;
+    --main-dark: #329DA6;
+    --navy: #1D559C;
+    --text: #263442;
+    --muted: #718096;
+    --light: #F5F8FA;
+    --border: #E5EBEF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.6;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    height: 82px;
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid #edf0f2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo img {
+    width: 175px;
+    max-height: 55px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+nav a {
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--main-dark);
+}
+
+.nav-button {
+    background: var(--navy);
+    color: white !important;
+    padding: 11px 20px;
+    border-radius: 6px;
+}
+
+.mobile-menu {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 27px;
+    color: var(--navy);
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #1D559C, #329DA6);
+    color: white;
+    padding: 90px 7% 85px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 50%;
+    right: -80px;
+    top: -170px;
+    box-shadow: 0 0 0 45px rgba(255,255,255,.035),
+                0 0 0 90px rgba(255,255,255,.025);
+}
+
+.hero-inner {
+    max-width: 1200px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-label {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: .8;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 53px);
+    line-height: 1.25;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(255,255,255,.88);
+}
+
+/* COMMON */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-label {
+    color: var(--main-dark);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* PARTICIPATION INTRO */
+
+.intro-strip {
+    background: #F4FAFB;
+    border-bottom: 1px solid #E7F0F1;
+    padding: 27px 0;
+}
+
+.intro-strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.intro-strip strong {
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.intro-strip span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FILTER */
+
+.filter-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 9px 17px;
+    border-radius: 30px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    color: white;
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+.search-box {
+    width: 260px;
+    max-width: 100%;
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: var(--main-dark);
+}
+
+/* PROJECT CARDS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.project-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    background: white;
+    cursor: pointer;
+    transition: .25s;
+    display: flex;
+    flex-direction: column;
+    min-height: 290px;
+    position: relative;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(29,85,156,.09);
+    border-color: #B9DDE0;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.project-category {
+    color: var(--main-dark);
+    background: #EAF8F8;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status.developing {
+    color: #95630B;
+    background: #FFF5D9;
+}
+
+.status.completed {
+    color: #18734B;
+    background: #E4F7ED;
+}
+
+.project-card h3 {
+    color: var(--navy);
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    word-break: keep-all;
+}
+
+.project-description {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-keywords {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    margin-bottom: 18px;
+}
+
+.keyword {
+    color: #64748b;
+    background: #F2F5F7;
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+}
+
+.project-meta {
+    border-top: 1px solid #edf0f2;
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+.project-more {
+    color: var(--main-dark);
+    font-weight: 700;
+}
+
+/* EMPTY */
+
+.empty-state {
+    text-align: center;
+    padding: 65px 20px;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    display: none;
+}
+
+/* PROPOSAL */
+
+.proposal-section {
+    background: var(--light);
+}
+
+.proposal-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.proposal-info {
+    padding-top: 10px;
+}
+
+.proposal-info h3 {
+    font-size: 25px;
+    color: var(--navy);
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+.proposal-info p {
+    color: #718096;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.proposal-notice {
+    padding: 20px;
+    background: #EAF5F7;
+    border-left: 4px solid var(--main);
+    border-radius: 5px;
+    font-size: 13px;
+    color: #526777;
+    line-height: 1.8;
+}
+
+.proposal-form {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(30,60,80,.04);
+    border: 1px solid var(--border);
+}
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    color: #334155;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: #D84A4A;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    border: 1px solid #DCE4E9;
+    border-radius: 6px;
+    padding: 13px 14px;
+    outline: none;
+    font-size: 14px;
+    color: var(--text);
+    background: white;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--main-dark);
+}
+
+.form-group textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-help {
+    color: #94A3B8;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.consent-box {
+    background: #F7F9FA;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.consent-box label {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    cursor: pointer;
+}
+
+.consent-box input {
+    margin-top: 5px;
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--navy);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    background: var(--main-dark);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(10,25,40,.62);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 13px;
+    padding: 35px;
+    position: relative;
+    animation: modalIn .2s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 17px;
+    right: 20px;
+    width: 35px;
+    height: 35px;
+    border: 0;
+    background: #F0F3F5;
+    border-radius: 50%;
+    font-size: 20px;
+    color: #64748b;
+}
+
+.modal-header {
+    padding-right: 35px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 22px;
+    margin-bottom: 23px;
+}
+
+.modal-header h2 {
+    color: var(--navy);
+    font-size: 26px;
+    line-height: 1.4;
+    margin: 12px 0;
+}
+
+.modal-description {
+    color: #64748b;
+    line-height: 1.85;
+    font-size: 15px;
+    white-space: pre-line;
+}
+
+.modal-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 23px 0;
+}
+
+.detail-item {
+    background: #F5F8FA;
+    padding: 14px;
+    border-radius: 7px;
+}
+
+.detail-item span {
+    display: block;
+    color: #94A3B8;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.detail-item strong {
+    color: #334155;
+    font-size: 14px;
+}
+
+.modal-subtitle {
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 24px 0 10px;
+}
+
+.modal-participation {
+    background: #EFF8F9;
+    border-radius: 8px;
+    padding: 18px;
+    color: #526777;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.modal-actions button {
+    flex: 1;
+    border: 0;
+    border-radius: 6px;
+    padding: 13px;
+    font-weight: 700;
+}
+
+.modal-join {
+    background: var(--navy);
+    color: white;
+}
+
+.modal-secondary {
+    background: #EDF1F4;
+    color: #526777;
+}
+
+/* JOIN FORM */
+
+.join-form {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: none;
+}
+
+.join-form.show {
+    display: block;
+}
+
+.join-form h3 {
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.join-form input,
+.join-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+.join-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.join-submit {
+    width: 100%;
+    padding: 13px;
+    background: var(--main-dark);
+    border: 0;
+    color: white;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+    background: #1D559C;
+    color: white;
+    padding: 55px 7% 35px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.footer-logo img {
+    width: 165px;
+    max-height: 60px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    margin-bottom: 17px;
+}
+
+.footer-info {
+    color: rgba(255,255,255,.7);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.footer-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 35px auto 0;
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 20px;
+    color: rgba(255,255,255,.55);
+    font-size: 12px;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #263442;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+    z-index: 1000;
+    max-width: calc(100% - 30px);
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .proposal-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .logo img {
+        width: 145px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .container {
+        padding: 0 19px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        min-height: 260px;
+    }
+
+    .intro-strip-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .proposal-form {
+        padding: 23px 18px;
+    }
+
+    .modal {
+        padding: 25px 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 22px;
+    }
+
+    .modal-details {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+
+/* index.html과 통일한 헤더·배너·푸터 */
+header {
+    height: 88px;
+    padding: 0 8%;
+    position: relative;
+    background: #fff;
+    border-bottom: 1px solid #eeeeee;
+    z-index: 100;
+}
+.logo img { width: 180px; max-height: 65px; object-fit: contain; }
+nav { gap: 48px; }
+nav a { font-size: 17px; font-weight: 600; color: var(--text); text-decoration: none; }
+nav a:hover, nav a.active { color: var(--main-dark); }
+.header-button {
+    display: inline-block;
+    background: var(--main);
+    color: #fff !important;
+    padding: 13px 23px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s;
+}
+.header-button:hover { background: var(--main-dark); transform: translateY(-2px); }
+
+.hero {
+    min-height: 600px;
+    padding: 80px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background: #172D36;
+    position: relative;
+    overflow: hidden;
+}
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.48);
+    z-index: 1;
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 950px;
+    animation: heroEnter 1.1s ease both;
+}
+.hero-label {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+    color: #A8F0F0;
+}
+.hero h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.35;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+}
+.hero-description {
+    color: rgba(255,255,255,.9);
+    font-size: 16px;
+    line-height: 1.8;
+}
+.hero-action {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 24px;
+    border: 1px solid rgba(255,255,255,.8);
+    color: #fff;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+.hero-action:hover { background: #fff; color: var(--navy); }
+
+footer {
+    background: #1D559C;
+    color: #fff;
+    padding: 55px 8% 25px;
+}
+.footer-logo img {
+    width: 180px;
+    max-height: 75px;
+    object-fit: contain;
+    object-position: left center;
+    margin-bottom: 24px;
+}
+.footer-address {
+    font-size: 14px;
+    line-height: 2;
+    color: #fff;
+}
+.footer-address a { color: #fff; text-decoration: none; }
+.footer-address a:hover { text-decoration: underline; }
+.copyright {
+    color: #B9C6D8;
+    font-size: 12px;
+    margin-top: 20px;
+    letter-spacing: .3px;
+}
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.2);
+    margin-top: 35px;
+    padding-top: 22px;
+    display: flex;
+    justify-content: center;
+}
+.admin-button {
+    border: 1px solid rgba(255,255,255,.6);
+    color: #fff;
+    background: transparent;
+    padding: 11px 28px;
+    font-size: 13px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: .2s;
+}
+.admin-button:hover { background: #fff; color: var(--navy); }
+
+@keyframes heroEnter {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 900px) {
+    header { padding: 0 5%; }
+    nav { gap: 18px; }
+    nav a { font-size: 14px; }
+}
+@media (max-width: 600px) {
+    header {
+        height: auto;
+        min-height: 75px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .logo img { width: 135px; }
+    nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        order: 2;
+    }
+    nav a { font-size: 13px; }
+    header .header-button { display: none; }
+    .hero { min-height: 480px; }
+    .hero h1 { letter-spacing: -1.5px; }
+    .hero-label { font-size: 11px; letter-spacing: 3px; }
+    .hero-description { font-size: 14px; }
+    footer { padding: 45px 6% 25px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER : index.html과 동일한 구조 -->
+<header>
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="새미래연구원">
+    </a>
+
+    <nav id="mainNav">
+        <a href="policy.html">정책안</a>
+        <a href="news.html">소식소통</a>
+        <a href="reports.html">보고서</a>
+        <a href="participate.html" class="active">참여</a>
+    </nav>
+
+    <a href="#proposal" class="header-button">정책 제안하기 →</a>
+</header>
+
+<!-- HERO : index.html과 동일한 동영상 배너 -->
+<main>
+<div class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content">
+        <div class="hero-label">POLICY PARTICIPATION</div>
+        <h1>정책은 함께 만들 때<br>더 나은 미래가 됩니다.</h1>
+        <p class="hero-description">
+            새미래연구원은 다양한 시민의 생각과 경험을 바탕으로<br>
+            대한민국의 새로운 정책을 함께 연구하고 개발합니다.
+        </p>
+        <a href="#projects" class="hero-action">정책 공동 개발 참여하기 →</a>
+    </div>
+</div>
+
+<div class="intro-strip">
+    <div class="container intro-strip-inner">
+        <strong>함께 연구하고, 함께 제안하고, 함께 변화시킵니다.</strong>
+        <span>정책 개발 참여와 신규 정책 제안은 누구나 할 수 있습니다.</span>
+    </div>
+</div>
+
+<!-- PROJECT LIST -->
+<section id="projects">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">POLICY DEVELOPMENT</div>
+            <h2>정책 공동 개발</h2>
+            <p>현재 연구원에서 진행하고 있는 정책 개발 프로젝트에 참여해 보세요.</p>
+        </div>
+
+        <div class="filter-area">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">전체 보기</button>
+                <button class="filter-btn" data-filter="developing">개발 중</button>
+                <button class="filter-btn" data-filter="completed">개발 완료</button>
+            </div>
+
+            <input
+                type="search"
+                id="projectSearch"
+                class="search-box"
+                placeholder="정책명 또는 키워드 검색"
+                aria-label="정책 검색"
+            >
+        </div>
+
+        <div class="project-grid" id="projectGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+            검색 결과가 없습니다.
+        </div>
+
+    </div>
+</section>
+
+<!-- PROPOSAL -->
+<section class="proposal-section" id="proposal">
+    <div class="container">
+
+        <div class="proposal-layout">
+
+            <div class="proposal-info">
+                <div class="section-label">NEW POLICY PROPOSAL</div>
+                <h3>새로운 정책을<br>직접 제안해 주세요.</h3>
+
+                <p>
+                    우리 사회에 필요한 정책은 현장의 목소리에서 출발합니다.
+                    기존 정책의 개선점부터 새로운 사회적 과제까지,
+                    여러분의 생각을 자유롭게 제안해 주세요.
+                </p>
+
+                <div class="proposal-notice">
+                    <strong>제안 절차 안내</strong><br>
+                    ① 정책 제안서 제출<br>
+                    ② 관리자 검토 및 내용 정리<br>
+                    ③ 승인·반려 결정<br>
+                    ④ 승인된 정책은 공동 개발 목록에 공개
+                </div>
+            </div>
+
+            <form class="proposal-form" id="proposalForm">
+
+                <div class="form-group">
+                    <label for="proposalTitle">정책 제안 제목 <span class="required">*</span></label>
+                    <input type="text" id="proposalTitle" maxlength="100"
+                           placeholder="예: 청년 창업 지원 제도 개선" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="proposalCategory">정책 분야 <span class="required">*</span></label>
+                    <select id="proposalCategory" required>
+                        <option value="">분야를 선택해 주세요</option>
+                        <option>경제·산업</option>
+                        <option>과학·기술·AI</option>
+                        <option>교육</option>
+                        <option>청년·인구</option>
+                        <option>복지·사회</option>
+                        <option>노동·일자리</option>
+                        <option>환경·에너지</option>
+                        <option>외교·안보</option>
+                        <option>정치·행정</option>
+                        <option>지역·균형발전</option>
+                        <option>기타</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="proposalProblem">정책이 필요한 이유 <span class="required">*</span></label>
+                    <textarea id="proposalProblem"
+                        placeholder="현재 어떤 문제나 불편이 있는지 설명해 주세요."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="proposalSolution">제안하는 정책의 내용 <span class="required">*</span></label>
+                    <textarea id="proposalSolution"
+                        placeholder="어떤 방식으로 문제를 해결할 수 있을지 설명해 주세요."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="proposalEffect">기대 효과</label>
+                    <textarea id="proposalEffect"
+                        placeholder="정책이 시행되면 어떤 변화가 생길까요?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="proposalName">제안자 <span class="required">*</span></label>
+                    <input type="text" id="proposalName" maxlength="40"
+                           placeholder="이름 또는 활동명" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="proposalContact">연락 가능한 이메일 <span class="required">*</span></label>
+                    <input type="email" id="proposalContact" maxlength="120"
+                           placeholder="example@email.com" required>
+                    <div class="form-help">정책 검토 및 추가 의견 확인을 위해 사용합니다.</div>
+                </div>
+
+                <div class="consent-box">
+                    <label>
+                        <input type="checkbox" id="proposalConsent" required>
+                        <span>
+                            제출한 정보가 정책 제안의 검토 및 연구원 내부 연락을 위해
+                            사용될 수 있다는 점을 확인했습니다.
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">정책 제안 제출하기 →</button>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER : index.html과 동일한 구조 -->
+<footer>
+    <div class="footer-logo">
+        <img src="logo2.png" alt="새미래연구원">
+    </div>
+
+    <div class="footer-address">
+        <a href="https://namu.wiki/w/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C" target="_blank" rel="noopener noreferrer">서울특별시</a>
+        <a href="https://namu.wiki/w/%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC" target="_blank" rel="noopener noreferrer">영등포구</a>
+        <a href="https://namu.wiki/w/%EA%B5%AD%ED%9A%8C%EB%8C%80%EB%A1%9C" target="_blank" rel="noopener noreferrer">국회대로</a>
+        70길 18&nbsp; 1207호
+    </div>
+
+    <div class="copyright">
+        COPYRIGHT ©2026 새미래연구원 ALL RIGHTS RESERVED.
+    </div>
+
+    <div class="footer-bottom">
+        <a href="admin.html" class="admin-button">관리자 로그인</a>
+    </div>
+</footer>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal-overlay" id="projectModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+        <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+
+        <div id="modalContent"></div>
+
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SAEMIRAE_API = "https://saemirae-api.plutocat284.workers.dev";
+
+let policyProjects = [];
+let currentFilter = "all";
+
+const projectGrid = document.getElementById("projectGrid");
+const emptyState = document.getElementById("emptyState");
+const projectModal = document.getElementById("projectModal");
+const modalContent = document.getElementById("modalContent");
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    })[char]);
+}
+
+function formatDate(value) {
+    if (!value) return "미정";
+    const text = String(value).slice(0, 10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text.replaceAll("-", ".") : text;
+}
+
+function normalizeProject(item) {
+    let keywords = item.keywords ?? [];
+    if (typeof keywords === "string") {
+        try { keywords = JSON.parse(keywords); }
+        catch { keywords = keywords.split(",").map(v => v.trim()).filter(Boolean); }
+    }
+    if (!Array.isArray(keywords)) keywords = [];
+
+    const status = item.status === "completed" ? "completed" : "developing";
+    const recruitmentStatus = item.recruitment_status || "closed";
+
+    return {
+        id: item.id,
+        title: item.title || "제목 없음",
+        category: item.category || "기타",
+        status,
+        statusText: status === "completed" ? "개발 완료" : "개발 중",
+        proposer: item.proposer || "새미래연구원",
+        description: item.description || "",
+        content: item.content || "",
+        target: item.target || "별도 안내",
+        participation: item.participation || "",
+        keywords,
+        recruitmentStatus,
+        recruitmentText: recruitmentStatus === "open" ? "모집 중" : "모집 종료",
+        date: formatDate(item.project_date || item.created_at),
+        completedDate: formatDate(item.completed_date)
+    };
+}
+
+async function loadProjects() {
+    projectGrid.innerHTML = '<div class="data-empty">정책 공동 개발 목록을 불러오는 중입니다.</div>';
+    emptyState.style.display = "none";
+
+    try {
+        const response = await fetch(`${SAEMIRAE_API}/api/projects`, {
+            method: "GET",
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(result.error || `서버 응답 오류 (${response.status})`);
+        }
+
+        const rows = Array.isArray(result) ? result : result.projects;
+        if (!Array.isArray(rows)) {
+            throw new Error("서버 응답에서 projects 목록을 찾을 수 없습니다.");
+        }
+
+        policyProjects = rows.map(normalizeProject);
+        renderProjects();
+    } catch (error) {
+        console.error("정책 공동 개발 목록 로딩 실패:", error);
+        projectGrid.innerHTML = `
+            <div class="data-empty data-error">
+                정책 공동 개발 목록을 불러오지 못했습니다.<br>
+                ${escapeHTML(error.message)}<br>
+                잠시 후 새로고침해 주세요.
+            </div>`;
+    }
+}
+
+function renderProjects() {
+    const keyword = document.getElementById("projectSearch").value.trim().toLowerCase();
+
+    const filtered = policyProjects.filter(project => {
+        const matchesStatus = currentFilter === "all" || project.status === currentFilter;
+        const searchable = [
+            project.title, project.category, project.description,
+            project.proposer, ...project.keywords
+        ].join(" ").toLowerCase();
+        return matchesStatus && searchable.includes(keyword);
+    });
+
+    projectGrid.innerHTML = "";
+
+    filtered.forEach(project => {
+        const card = document.createElement("article");
+        card.className = "project-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `${project.title} 상세 정보 보기`);
+
+        const statusClass = project.status === "completed" ? "completed" : "developing";
+        card.innerHTML = `
+            <div class="project-top">
+                <span class="project-category">${escapeHTML(project.category)}</span>
+                <span class="status ${statusClass}">${escapeHTML(project.statusText)}</span>
+            </div>
+            <h3>${escapeHTML(project.title)}</h3>
+            <p class="project-description">${escapeHTML(project.description)}</p>
+            <div class="project-keywords">
+                ${project.keywords.map(keyword => `<span class="keyword">#${escapeHTML(keyword)}</span>`).join("")}
+            </div>
+            <div class="project-meta">
+                <span>제안자: ${escapeHTML(project.proposer)}</span>
+                <span>${escapeHTML(project.date)}</span>
+            </div>
+            <div class="project-more" style="margin-top:12px;font-size:13px;">
+                상세 내용 확인 →
+            </div>`;
+        card.addEventListener("click", () => openProject(project.id));
+        card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openProject(project.id);
+            }
+        });
+        projectGrid.appendChild(card);
+    });
+
+    emptyState.style.display = filtered.length ? "none" : "block";
+    if (!filtered.length) emptyState.textContent = policyProjects.length
+        ? "검색 결과가 없습니다."
+        : "현재 등록된 정책 공동 개발안이 없습니다.";
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+        currentFilter = button.dataset.filter;
+        renderProjects();
+    });
+});
+document.getElementById("projectSearch").addEventListener("input", renderProjects);
+
+function openProject(id) {
+    const project = policyProjects.find(item => String(item.id) === String(id));
+    if (!project) return;
+
+    const canJoin = project.status === "developing" && project.recruitmentStatus === "open";
+    modalContent.innerHTML = `
+        <div class="modal-header">
+            <span class="project-category">${escapeHTML(project.category)}</span>
+            <span class="status ${project.status === "completed" ? "completed" : "developing"}" style="margin-left:7px;">
+                ${escapeHTML(project.statusText)}
+            </span>
+            <h2 id="modalTitle">${escapeHTML(project.title)}</h2>
+            <p style="font-size:13px;color:#94A3B8;">정책 제안자 · ${escapeHTML(project.proposer)}</p>
+        </div>
+        <h3 class="modal-subtitle">정책 개발 개요</h3>
+        <p class="modal-description">${escapeHTML(project.content || project.description)}</p>
+        <div class="modal-details">
+            <div class="detail-item"><span>개발 등록일</span><strong>${escapeHTML(project.date)}</strong></div>
+            <div class="detail-item"><span>개발 상태</span><strong>${escapeHTML(project.statusText)}</strong></div>
+            <div class="detail-item"><span>개발 완료일</span><strong>${escapeHTML(project.completedDate)}</strong></div>
+            <div class="detail-item"><span>참여 모집</span><strong>${escapeHTML(project.recruitmentText)}</strong></div>
+        </div>
+        <h3 class="modal-subtitle">참여 대상</h3>
+        <p class="modal-description">${escapeHTML(project.target)}</p>
+        <h3 class="modal-subtitle">공동 개발 참여 안내</h3>
+        <div class="modal-participation">${escapeHTML(project.participation || "참여 관련 사항은 연구원에 문의해 주세요.")}</div>
+        <div class="modal-actions">
+            <button class="modal-secondary" onclick="closeModal()">닫기</button>
+        </div>
+        ${canJoin ? '<p class="form-help" style="margin-top:15px;">현재 참여 모집 중인 정책입니다. 참여 신청 기능은 서버 접수 API 연결 후 활성화됩니다.</p>' : ""}
+    `;
+
+    projectModal.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    projectModal.classList.remove("show");
+    document.body.style.overflow = "";
+}
+document.getElementById("modalClose").addEventListener("click", closeModal);
+projectModal.addEventListener("click", event => {
+    if (event.target === projectModal) closeModal();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+});
+
+/* 정책 제안 제출: Cloudflare Worker + D1 */
+document.getElementById("proposalForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const submitButton = form.querySelector("button[type='submit']");
+    if (!document.getElementById("proposalConsent").checked) {
+        showToast("개인정보 이용 안내에 동의해 주세요.");
+        return;
+    }
+
+    const proposal = {
+        title: document.getElementById("proposalTitle").value.trim(),
+        category: document.getElementById("proposalCategory").value,
+        problem: document.getElementById("proposalProblem").value.trim(),
+        solution: document.getElementById("proposalSolution").value.trim(),
+        effect: document.getElementById("proposalEffect").value.trim(),
+        proposer: document.getElementById("proposalName").value.trim(),
+        email: document.getElementById("proposalContact").value.trim()
+    };
+
+    if (!proposal.title || !proposal.category || !proposal.problem ||
+        !proposal.solution || !proposal.proposer || !proposal.email) {
+        showToast("필수 항목을 모두 입력해 주세요.");
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "제출 중...";
+
+    try {
+        const response = await fetch(`${SAEMIRAE_API}/api/submissions`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(proposal)
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success !== true) {
+            throw new Error(result.message || `제출에 실패했습니다. (${response.status})`);
+        }
+
+        form.reset();
+        showToast("정책 제안이 접수되었습니다. 검토 결과는 연구원에서 확인합니다.");
+    } catch (error) {
+        console.error("정책 제안 제출 오류:", error);
+        showToast(error.message || "서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "정책 제안 제출하기 →";
+    }
+});
+
+let toastTimer;
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+}
+
+loadProjects();
+</script>
+
+</body>
+</html>
